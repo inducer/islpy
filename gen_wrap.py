@@ -58,19 +58,19 @@ PYTHON_RESERVED_WORDS = ["and", "del", "from", "not", "while", "as", "elif", "gl
 "for", "lambda", "try"]
 
 
-class Retry(RuntimeError):  # ruff:ignore[error-suffix-on-exception-name]
+class Retry(RuntimeError):  # ruff:ignore[exception-class-without-error-suffix]
     pass
 
 
-class BadArg(ValueError):  # ruff:ignore[error-suffix-on-exception-name]
+class BadArg(ValueError):  # ruff:ignore[exception-class-without-error-suffix]
     pass
 
 
-class Undocumented(ValueError):  # ruff:ignore[error-suffix-on-exception-name]
+class Undocumented(ValueError):  # ruff:ignore[exception-class-without-error-suffix]
     pass
 
 
-class SignatureNotSupported(ValueError):  # ruff:ignore[error-suffix-on-exception-name]
+class SignatureNotSupported(ValueError):  # ruff:ignore[exception-class-without-error-suffix]
     pass
 
 

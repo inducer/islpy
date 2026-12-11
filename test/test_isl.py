@@ -279,7 +279,7 @@ def test_get_schedule_map():
 def test_codegen():
     # courtesy of Marek Pałkowski
 
-    def isl_ast_codegen(S):  # ruff:ignore[invalid-argument-name]
+    def isl_ast_codegen(S):  # ruff:ignore[non-lowercase-parameter-name]
         b = isl.AstBuild.from_context(isl.Set("{:}"))
         m = isl.Map.from_domain_and_range(S, S)
         m = isl.Map.identity(m.get_space())
