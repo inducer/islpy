@@ -101,7 +101,7 @@ extend-ignore = [
     "missing-whitespace-around-arithmetic-operator",
     "module-import-not-at-top-of-file",
     "printf-string-formatting",
-    "f-string",
+    "str-format",
     "non-empty-init-module",
     "try-consider-else",
     "collapsible-if",
@@ -121,13 +121,13 @@ lines-after-imports = 2
 
 [tool.ruff.lint.per-file-ignores]
 "islpy/*.pyi" = [
-    "invalid-class-name", "invalid-function-name", "line-too-long", "unsorted-imports", "unused-import", "whitespace-before-close-bracket", "whitespace-before-punctuation", "bad-quotes-inline-string",
+    "non-camel-case-class-name", "non-lowercase-function-name", "line-too-long", "unsorted-imports", "unused-import", "whitespace-before-close-bracket", "whitespace-before-punctuation", "bad-quotes-inline-string",
     "mutable-class-default"
 ]
 
-"test/test_*.py" = ["exec-builtin"]
-"doc/conf.py" = ["exec-builtin"]
-"gen_wrap.py" = ["open-file-with-context-handler"]
+"test/test_*.py" = ["exec"]
+"doc/conf.py" = ["exec"]
+"gen_wrap.py" = ["open-file-without-context-manager"]
 
 [tool.cibuildwheel]
 # i686 does not have enough memory for LTO to complete
