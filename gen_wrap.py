@@ -464,7 +464,7 @@ class FunctionData:
         success = False
         for inc_dir in self.include_dirs:
             try:
-                inf = open(join(inc_dir, fname))
+                inf = open(join(inc_dir, fname), encoding="utf-8")
             except OSError:
                 pass
             else:
@@ -1560,7 +1560,7 @@ def gen_wrapper(include_dirs: Sequence[str],
                 isl_version: int | None = None
             ):
     if output_dir is None:
-        output_path = Path(".")
+        output_path = Path()
     else:
         output_path = Path(output_dir)
     output_path.mkdir(exist_ok=True)
@@ -1598,8 +1598,8 @@ def gen_wrapper(include_dirs: Sequence[str],
         fdata.read_header("barvinok/isl.h")
 
     for part, classes in PART_TO_CLASSES.items():
-        expf = open(output_path / f"gen-expose-{part}.inc", "w")
-        wrapf = open(output_path / f"gen-wrap-{part}.inc", "w")
+        expf = open(output_path / f"gen-expose-{part}.inc", "w", encoding="utf-8")
+        wrapf = open(output_path / f"gen-wrap-{part}.inc", "w", encoding="utf-8")
 
         classes = [
                 cls
