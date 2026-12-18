@@ -11,7 +11,7 @@ extensions.remove("sphinx.ext.linkcode")  # ruff:ignore[undefined-name]
 copyright = "2011-21, Andreas Kloeckner"
 
 ver_dic = {}
-with open("../islpy/version.py") as vfile:
+with open("../islpy/version.py", encoding="utf-8") as vfile:
     exec(compile(vfile.read(), "../islpy/version.py", "exec"), ver_dic)
 
 version = ".".join(str(x) for x in ver_dic["VERSION"])

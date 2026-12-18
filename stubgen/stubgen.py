@@ -63,7 +63,7 @@ def main():
     mod = importlib.import_module(cast("str", args.module))
     for fname in cast("list[str]", args.exec or []):
         execdict = {"__name__": "islpy._monkeypatch"}
-        with open(fname) as inf:
+        with open(fname, encoding="utf-8") as inf:
             exec(compile(inf.read(), fname, "exec"), execdict)
 
     sg = StubGen(
@@ -76,7 +76,7 @@ def main():
     prefix_lines = (
         "from typing_extensions import Self\n"
         "from collections.abc import Callable")
-    with open(output_path / "_isl.pyi", "w") as outf:
+    with open(output_path / "_isl.pyi", "w", encoding="utf-8") as outf:
         outf.write(f"{prefix_lines}\n{sg.get()}")
 
 
